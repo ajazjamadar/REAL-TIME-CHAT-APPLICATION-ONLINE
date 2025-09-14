@@ -3,7 +3,23 @@
 const express = require('express');
 const app = express();
 const http = require('http').Server(app);
-const io = require('socket.io')(http);
+
+// Configure Socket.IO for Vercel deployment with fallback options
+const io = require('socket.io')(http, {
+  cors: {
+    origin: "*",
+    methods: ["GET", "POST"]
+  },
+  transports: ['polling', 'websocket'],
+  allowEIO3: true,
+  pingTimeout: 60000,
+  pingInterval: 25000,
+  upgradeTimeout: 30000,
+  allowRequest: (req, callback) => {
+    callback(null, true);
+  }
+});
+
 const fs = require('fs');
 
 const path = require('path');

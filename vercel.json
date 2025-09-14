@@ -13,6 +13,10 @@
   ],
   "routes": [
     {
+      "src": "/socket.io/(.*)",
+      "dest": "/index.js"
+    },
+    {
       "src": "/public/css/(.*)",
       "dest": "/public/css/$1",
       "headers": {
@@ -51,5 +55,10 @@
   ],
   "env": {
     "NODE_ENV": "production"
+  },
+  "functions": {
+    "index.js": {
+      "maxDuration": 30
+    }
   }
 }

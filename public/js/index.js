@@ -6,8 +6,45 @@
 
 'use strict';
 
-let Fake, i=0, my_username = '';	
-const socket = io();		
+let Fake, i=0, my_username = '';
+
+// Configure Socket.IO client for Vercel deployment with polling fallback
+const socket = io({
+	transports: ['polling', 'websocket'],
+	upgrade: true,
+	rememberUpgrade: false,
+	timeout: 20000,
+	forceNew: true,
+	reconnection: true,
+	reconnectionDelay: 1000,
+	reconnectionAttempts: 10,
+	maxReconnectionAttempts: 10
+});
+
+// Handle connection status
+socket.on('connect', () => {
+	console.log('Connected to server');
+	$('.status-indicator').removeClass('disconnected').addClass('connected');
+});
+
+socket.on('disconnect', () => {
+	console.log('Disconnected from server');
+	$('.status-indicator').removeClass('connected').addClass('disconnected');
+});
+
+socket.on('connect_error', (error) => {
+	console.error('Connection error:', error);
+	$('.status-indicator').removeClass('connected').addClass('disconnected');
+});
+
+socket.on('reconnect', (attemptNumber) => {
+	console.log('Reconnected after', attemptNumber, 'attempts');
+	$('.status-indicator').removeClass('disconnected').addClass('connected');
+});
+
+socket.on('reconnect_attempt', (attemptNumber) => {
+	console.log('Reconnection attempt', attemptNumber);
+});		
 
 
 $(document).ready( () => {	
