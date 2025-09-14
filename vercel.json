@@ -1,64 +1,15 @@
 {
   "version": 2,
-  "name": "real-time-chat-application",
   "builds": [
     {
       "src": "index.js",
       "use": "@vercel/node"
-    },
-    {
-      "src": "public/**/*",
-      "use": "@vercel/static"
     }
   ],
   "routes": [
     {
-      "src": "/socket.io/(.*)",
-      "dest": "/index.js"
-    },
-    {
-      "src": "/public/css/(.*)",
-      "dest": "/public/css/$1",
-      "headers": {
-        "Content-Type": "text/css"
-      }
-    },
-    {
-      "src": "/public/js/(.*)",
-      "dest": "/public/js/$1",
-      "headers": {
-        "Content-Type": "application/javascript"
-      }
-    },
-    {
-      "src": "/public/img/(.*)",
-      "dest": "/public/img/$1"
-    },
-    {
-      "src": "/public/favicon.ico",
-      "dest": "/public/favicon.ico",
-      "headers": {
-        "Content-Type": "image/x-icon"
-      }
-    },
-    {
-      "src": "/favicon.ico",
-      "dest": "/public/favicon.ico",
-      "headers": {
-        "Content-Type": "image/x-icon"
-      }
-    },
-    {
       "src": "/(.*)",
       "dest": "index.js"
     }
-  ],
-  "env": {
-    "NODE_ENV": "production"
-  },
-  "functions": {
-    "index.js": {
-      "maxDuration": 30
-    }
-  }
+  ]
 }
