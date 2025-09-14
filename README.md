@@ -3,8 +3,6 @@
 ### ✨ Enhanced Socket.IO Real-Time Chat with Modern Glass Morphism Design ✨
 *Updated: September 2025*
 
-![Chat Application](./public/img/chat-app.PNG)
-
 ### 🎨 **Enhanced Liquid Glass UI Preview**
 ![Liquid Glass Chat Interface](./public/img/liquid-glass-chat.png)
 *Beautiful liquid glass morphism effects with bluish tones and modern design*
