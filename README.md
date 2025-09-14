@@ -5,6 +5,10 @@
 
 ![Chat Application](./public/img/chat-app.PNG)
 
+### 🎨 **Enhanced Liquid Glass UI Preview**
+![Liquid Glass Chat Interface](./public/img/liquid-glass-chat.png)
+*Beautiful liquid glass morphism effects with bluish tones and modern design*
+
 ### FEATURING THE FASTEST AND MOST RELIABLE REAL-TIME ENGINE ###
 Real-Time Chat is powered by Socket.IO. is a web application that allows multiple users to have a private and public chat.
 This app allows one to one chat online and its fast and easy to use. Please note that the application code is written in Javascript ES6.
