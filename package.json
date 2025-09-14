@@ -4,6 +4,10 @@
   "description": "Real-time chat application using Socket.IO",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "build": "echo \"No build process required for this Node.js application\" && exit 0",
+    "serve": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "Wilbert Muza",
