@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time chat application with liquid glass UI">
+    <meta name="author" content="Real-Time Chat Application">
     <title>REAL-TIME CHAT APPLICATION</title>
     <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
     <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Open+Sans' crossorigin="anonymous">
@@ -16,7 +18,7 @@
 		<div id="usernameModal" class="username-modal" style="display: none;">
 			<div class="modal-content">
 				<h2>Welcome to Real-Time Chat</h2>
-				<form id="usernameForm" class="username-form">
+				<form id="usernameForm" class="username-form" autocomplete="on">
 					<label for="usernameField">Enter your name:</label>
 					<input 
 						type="text" 
@@ -24,9 +26,15 @@
 						name="usernameField" 
 						placeholder="Your name" 
 						required 
-						autocomplete="username"
-						maxlength="30">
-					<button type="submit" id="joinChatBtn" name="joinChatBtn">Join Chat</button>
+						autocomplete="given-name"
+						aria-describedby="usernameHelper"
+						maxlength="30"
+						minlength="2"
+						pattern="[A-Za-z0-9\s]+"
+						title="Please enter a valid name (letters, numbers, and spaces only)">
+					<button type="submit" id="joinChatBtn" name="joinChatBtn" aria-describedby="joinHelper">Join Chat</button>
+					<div id="usernameHelper" style="display: none;">Enter your display name for the chat</div>
+					<div id="joinHelper" style="display: none;">Click to join the chat room</div>
 				</form>
 			</div>
 		</div>
@@ -43,22 +51,29 @@
 			<section class="messages" role="log" aria-label="Chat messages" aria-live="polite">
 				<div class="messages-content" id="messagesContent"></div>
 			</section>
-			<form class="message-box" role="form" aria-label="Send message form" method="post" action="#">
+			<form class="message-box" role="form" aria-label="Send message form" method="post" action="#" autocomplete="off">
 				<textarea 
 					id="messageInput" 
 					name="messageInput" 
 					class="message-input" 
 					placeholder="Type message..." 
 					aria-label="Type your message"
+					aria-describedby="messageHelper"
 					autocomplete="off"
 					required
-					maxlength="500"></textarea>
+					maxlength="500"
+					minlength="1"
+					rows="1"
+					spellcheck="true"></textarea>
 				<button 
 					type="submit" 
 					id="sendButton" 
 					name="sendButton"
 					class="message-submit" 
-					aria-label="Send message">Send</button>
+					aria-label="Send message"
+					aria-describedby="sendHelper">Send</button>
+				<div id="messageHelper" style="display: none;">Type your message here</div>
+				<div id="sendHelper" style="display: none;">Send your message to the chat</div>
 			</form>
 		</main>
 		<div class="bg" aria-hidden="true"></div>
