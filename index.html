@@ -12,6 +12,25 @@
   </head>
 
   <body>
+		<!-- Username Modal -->
+		<div id="usernameModal" class="username-modal" style="display: none;">
+			<div class="modal-content">
+				<h2>Welcome to Real-Time Chat</h2>
+				<form id="usernameForm" class="username-form">
+					<label for="usernameField">Enter your name:</label>
+					<input 
+						type="text" 
+						id="usernameField" 
+						name="usernameField" 
+						placeholder="Your name" 
+						required 
+						autocomplete="username"
+						maxlength="30">
+					<button type="submit" id="joinChatBtn" name="joinChatBtn">Join Chat</button>
+				</form>
+			</div>
+		</div>
+
 		<main class="chat" role="main" aria-label="Chat Application">
 			<header class="chat-title" role="banner">
 				<h1>REAL-TIME CHAT</h1>
@@ -24,9 +43,22 @@
 			<section class="messages" role="log" aria-label="Chat messages" aria-live="polite">
 				<div class="messages-content" id="messagesContent"></div>
 			</section>
-			<form class="message-box" role="form" aria-label="Send message form">
-				<textarea id="messageInput" name="messageInput" class="message-input" placeholder="Type message..." aria-label="Type your message"></textarea>
-				<button type="submit" id="sendButton" class="message-submit" aria-label="Send message">Send</button>
+			<form class="message-box" role="form" aria-label="Send message form" method="post" action="#">
+				<textarea 
+					id="messageInput" 
+					name="messageInput" 
+					class="message-input" 
+					placeholder="Type message..." 
+					aria-label="Type your message"
+					autocomplete="off"
+					required
+					maxlength="500"></textarea>
+				<button 
+					type="submit" 
+					id="sendButton" 
+					name="sendButton"
+					class="message-submit" 
+					aria-label="Send message">Send</button>
 			</form>
 		</main>
 		<div class="bg" aria-hidden="true"></div>

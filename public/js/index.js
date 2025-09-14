@@ -96,11 +96,28 @@ class MainChat  {
 				}, 1000 + (Math.random() * 20) * 100);
 			});
 			
-			// on connection to server, ask for user's name with an anonymous callback
-			socket.on('connect', () => socket.emit('adduser', prompt("What's your name?")));
+			// on connection to server, show username modal
+			socket.on('connect', () => {
+				$('#usernameModal').show();
+			});
+			
+			// Handle username form submission
+			$('#usernameForm').submit(function(e) {
+				e.preventDefault();
+				const username = $('#usernameField').val().trim();
+				if (username) {
+					socket.emit('adduser', username);
+					$('#usernameModal').hide();
+				}
+			});
 			
 			// listener, whenever the server emits 'msg_user_found'
-			socket.on('msg_user_found', username => socket.emit('msg_user', username, my_username, prompt("Type your message:")));
+			socket.on('msg_user_found', username => {
+				const message = prompt("Type your message:");
+				if (message) {
+					socket.emit('msg_user', username, my_username, message);
+				}
+			});
 			
 			
 			// listener, whenever the server emits 'store_username', this updates the username
